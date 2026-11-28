@@ -1,0 +1,25 @@
+FuelShock Titan 1.0.0 - install
+
+Gasoline that behaves like gasoline: real pools, real flames, real heat
+
+REQUIREMENTS (GTA V Legacy, story mode)
+  - ScriptHookV matching your game build
+  - ScriptHookVDotNet 3 3.7.0 nightly (built against nightly.188)
+
+INSTALL
+  1. Right-click the zip > Properties > Unblock, then extract it.
+  2. Copy the "scripts" folder into your GTA V folder (next to GTA5.exe). It adds:
+     scripts/FuelShockOverdrive.dll
+     scripts/FuelShockOverdrive.ini
+  3. Start story mode.
+
+CONTROLS
+  Ctrl+Shift+J           Demo: 6 L lit 8 m in front of you
+  Ctrl+Shift+K           Mod on/off
+  Delete                 Put everything out and disable the mod (emergency stop)
+
+UNINSTALL
+  Delete the files above (plus the .log / state files the mod created next to them).
+
+Never use script mods in GTA Online.
+Docs, source and bug reports: https://github.com/martzloffeyden-hub/GTA-FUELSHOCK

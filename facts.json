@@ -1,0 +1,150 @@
+{
+  "name": "FuelShock Titan",
+  "repo": "GTA-FUELSHOCK",
+  "assembly": "FuelShockOverdrive",
+  "category": "spectacle",
+  "tagline": "Gasoline that behaves like gasoline: real pools, real flames, real heat",
+  "summary": "Every litre you pour from a jerry can forms a real pool. Lit, it burns with the power, flame height and duration of a real gasoline fire, burns nearby people by thermal dose, sets cars alight over minutes instead of exploding at once, and witnesses call 911.",
+  "highlights": [
+    "Pool area, burn rate, flame height and radiated heat from gasoline fire science",
+    "Thermal dose model: pain, first to third degree burns, clothes catching fire",
+    "Cars ignite after the heat they really receive and burn for 3 to 6 minutes without a fireball",
+    "Holed fuel tanks leave a flammable trail; flames spread from pool to pool",
+    "Witnesses phone 911, and report the player if they saw the pouring",
+    "22 unit checks on the fire science, including energy conservation"
+  ],
+  "how_it_works": "The script reads the jerry can's ammo gauge (20 L = 4500 units) to know how much fuel was poured and creates pools sized by ShockRules. Lit pools burn at a power given by the burning-rate and flame-height formulas, radiate heat as a point source, and integrate a thermal dose on nearby NPCs. Cars accumulate received energy until they ignite and then burn for minutes. Witness calls are delayed by 20 to 60 s. Shield keeps the player proof against fire and explosions near the mod's fires.",
+  "controls": [
+    {
+      "keys": "Ctrl+Shift+J",
+      "action": "Demo: 6 L lit 8 m in front of you"
+    },
+    {
+      "keys": "Ctrl+Shift+K",
+      "action": "Mod on/off"
+    },
+    {
+      "keys": "Delete",
+      "action": "Put everything out and disable the mod (emergency stop)"
+    }
+  ],
+  "requirements": [
+    {
+      "name": "ScriptHookVDotNet 3",
+      "version": "3.7.0 nightly (built against nightly.188)",
+      "required": true
+    }
+  ],
+  "config": [
+    {
+      "section": "General",
+      "key": "Enabled",
+      "default": "true",
+      "description": "Enabled"
+    },
+    {
+      "section": "General",
+      "key": "Notifications",
+      "default": "true",
+      "description": "Notifications"
+    },
+    {
+      "section": "Fire",
+      "key": "HeatDamage",
+      "default": "true",
+      "description": "Radiated heat: pain, 1st to 3rd degree burns, clothes catching fire"
+    },
+    {
+      "section": "Fire",
+      "key": "VehicleFires",
+      "default": "true",
+      "description": "Cars exposed to the heat catch fire and burn for 3 to 6 minutes"
+    },
+    {
+      "section": "Fire",
+      "key": "TankLeaks",
+      "default": "true",
+      "description": "A holed tank leaves a trail of flammable gasoline"
+    },
+    {
+      "section": "Fire",
+      "key": "Witnesses",
+      "default": "true",
+      "description": "Witnesses call 911 (fire department, and the police if you were seen pouring the gasoline)"
+    },
+    {
+      "section": "Performance",
+      "key": "MaxPools",
+      "default": "120",
+      "description": "MaxPools"
+    },
+    {
+      "section": "Performance",
+      "key": "Range",
+      "default": "150",
+      "description": "Range"
+    }
+  ],
+  "bus": {
+    "publishes": [],
+    "reads": []
+  },
+  "tests": {
+    "count": 22,
+    "bench": "tests/ShockTests.cs",
+    "what": "ShockRules fire science: pool area and power, burn time, energy conservation, flame height, heat at distance, thermal dose and burn degrees, car ignition and burn time, witness call timing."
+  },
+  "stats": {
+    "cs_lines": 629,
+    "source_files": 3
+  },
+  "status": {
+    "level": "field-tested",
+    "evidence": "FuelShockOverdrive.log has 74 lines over four days (2026-11-11 to 2026-11-15): 12 loads, 30 scene records, 12 pool ignitions, one 911 call and several emergency stops; no errors."
+  },
+  "compat": {
+    "legacy": "supported",
+    "enhanced_compile": "ok",
+    "enhanced_runtime": "untested"
+  },
+  "player_safety": "Heat and fire hurt NPCs only (the heat loop skips the player). Shield makes the player and current car fire- and explosion-proof near the mod's fires and clears the proofs only if it set them. One documented exception: if a witness saw the player pour gasoline, the 911 call raises the player's wanted level to 2 (arson).",
+  "limitations": [
+    "Engineering approximations tuned for a game, not a fire simulator",
+    "Gasoline only (jerry cans and holed tanks)",
+    "Limited play evidence: a few short sessions",
+    "Witnesses can give the player a wanted level 2 for arson"
+  ],
+  "roadmap": [
+    "Other fuels and fuel pumps",
+    "More in-game tuning of heat damage"
+  ],
+  "history": [
+    {
+      "date": "2026-11-10",
+      "event": "FuelShock Overdrive V1.0 project created"
+    },
+    {
+      "date": "2026-11-11",
+      "event": "Titan upgrade (APPLY_TITAN_V2) and an installed V2.0 backup"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "Refactoring to the 4 'Real fire' generation (project ini updated)"
+    },
+    {
+      "date": "2026-11-15",
+      "event": "Last build report and DLL (22 checks passed)"
+    }
+  ],
+  "human_contributions": [
+    "The project owner set the rule that fire and explosions hurt NPCs only, so heat damage skips the player and the Shield was added",
+    "The project owner asked for a shared emergency stop key (Delete) with InfernoPulse",
+    "The project owner asked for realism: pools with real area, real burn duration instead of instant car explosions"
+  ],
+  "source_matched": "FuelShockOverdrive.dll in the V10 project folder has the same SHA-256 as the one kept in the profile manager's Desactives folder (C85FAEA6...); the V20 backup DLL differs and is older",
+  "excluded": [
+    "Compiled DLL and test exe, installer, rollback and packaging scripts, BACKUP_INSTALLED_* folders",
+    "APPLY_TITAN_V2.py and VERIFY_TITAN_INSTALL.py (one-off upgrade/verification helpers), French README",
+    "The older V20 backup folder"
+  ]
+}
